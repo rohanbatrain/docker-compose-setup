@@ -1,0 +1,32 @@
+# The 'services' section defines the containers to be run.
+services:
+  # The name of our service, which will be the container name and host name.
+  mongodb:
+    # Use the official MongoDB image from Docker Hub.
+    # 'mongo' will pull the latest stable version. You can specify a version
+    # like 'mongo:5.0' if needed.
+    image: mongo
+
+    # The 'container_name' helps in easily identifying the container later.
+    container_name: mongodb
+
+    # 'restart: always' ensures the container will restart automatically if it crashes or the host reboots.
+    restart: always
+
+    # 'ports' maps a port on the host machine to a port inside the container.
+    # The format is <host_port>:<container_port>.
+    # The default port for MongoDB is 27017.
+    ports:
+      - "27017:27017"
+
+    # 'volumes' create a persistent storage location for your data.
+    # This prevents data loss when you stop or remove the container.
+    # The format is <volume_name>:<path_inside_container>.
+    # 'db_data' is a named volume.
+    volumes:
+      - mongo_data:/data/db
+
+# The 'volumes' section defines the named volumes used by the services.
+# This makes the volume a first-class citizen of the Docker Compose file.
+volumes:
+  mongo_data:
